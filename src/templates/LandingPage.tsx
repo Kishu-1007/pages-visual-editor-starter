@@ -1,7 +1,7 @@
 import * as React from "react";
-import "../index.css";
-import "@yext/visual-editor/style.css";
-import{ ErrorInfo, useEffect, useState } from "react";
+// import "../index.css";
+// import "@yext/visual-editor/style.css";
+import { ErrorInfo, useEffect, useState } from "react";
 
 import type {
   Template,
@@ -28,26 +28,17 @@ import {
   defaultThemeConfig,
   injectTranslations,
   getSchema,
-  OtherCategory,
-  YextSchemaField,
-  defaultThemeTailwindExtensions,
-  useDocument,
-  useTemplateProps,
-  useEntityFields,
+
+  backgroundColors
 
 } from "@yext/visual-editor";
-import themeConfig from "../theme/theme.config";
-import PageLayout from "../components/layout/PageLayout";
 import FitnessLandingPage from "../types/autogen";
 import { Render, resolveAllData } from "@puckeditor/core";
-import HeroSection from "../components/componentsEditor/LandingPageSections/HeroSectionEditor";
-import { componentRegistry, ModifiedMainConfig } from "../ve.config";
-import { projectTailwindExtensions } from "../theme/projectTailwindExtensions";
-import {AnalyticsProvider, SchemaWrapper } from "@yext/pages-components";
-import { StreamDocument } from "@yext/visual-editor";
+import { FitnessPageConfig } from "../ve.config";
+import { SchemaWrapper } from "@yext/pages-components";
 
 export const config: TemplateConfig = {
-    name: "FitnessProgramResultsDetailPage",
+  name: "FitnessProgramResultsDetailPage",
   stream: {
     $id: "FitnessLandingPageStream",
     filter: {
@@ -81,27 +72,27 @@ export const config: TemplateConfig = {
 
 export const getPath: GetPath<TemplateRenderProps> = ({
   document, relativePrefixToRoot,
- }) => {
-  return (document.slug);
-}; 
+}) => {
+  return resolveUrlTemplate(document, relativePrefixToRoot);
+};
 
 export const getHeadConfig: GetHeadConfig<TemplateRenderProps> = (data: TemplateRenderProps): HeadConfig => {
   const { document, relativePrefixToRoot } = data;
   const schema = getSchema(data);
 
   return {
-    title: document.title ||"Fitness Program",
+    title: document.title || "Fitness Program",
     charset: "UTF-8",
     viewport: "width=device-width, initial-scale=1",
 
     other: [
-    applyHeaderScript(document), // applies the Header script from Site Configuration
-    applyTheme(document, relativePrefixToRoot, defaultThemeConfig), // applies the theme styles (include default component styling)
-    SchemaWrapper(schema), // applies the JSON-LD schema to the page
-    applyCertifiedFacts(document),
-    // disableHmrForStackBlitz,
+      applyHeaderScript(document), // applies the Header script from Site Configuration
+      applyTheme(document, relativePrefixToRoot, defaultThemeConfig), // applies the theme styles (include default component styling)
+      SchemaWrapper(schema), // applies the JSON-LD schema to the page
+      applyCertifiedFacts(document),
+      // disableHmrForStackBlitz,
 
-  ].join("\n"),
+    ].join("\n"),
   };
 };
 
@@ -113,11 +104,10 @@ export const transformProps: TransformProps<TemplateProps> = async (data) => {
     const migratedData = migrate(
       JSON.parse(document.__.layout),
       migrationRegistry,
-      ModifiedMainConfig,
+      FitnessPageConfig,
       document
     );
-
-    const resolvedPuckData = await resolveAllData(migratedData, ModifiedMainConfig, {
+    const resolvedPuckData = await resolveAllData(migratedData, FitnessPageConfig, {
       streamDocument: document,
     });
 
@@ -131,18 +121,46 @@ export const transformProps: TransformProps<TemplateProps> = async (data) => {
 
 
 
-const FitnessProgramResultsDetailPage: Template<TemplateRenderProps<FitnessLandingPage>> = (props) => {
+const FitnessProgramResultsDetailPage: Template<TemplateRenderProps> = (props) => {
   const { __meta, document } = props;
-  const veDocument = document as any;
+  const veDocument = document.__?.layout;
+
+  // console.log("veDocument:", veDocument);
 
   let data: any = {
-    content: [],
-    root: { props: {} },
+    "root": {
+      "props": {
+
+      },
+    },
+
+    content: [
+      {
+        type: "MainContent",
+        props: {
+          id: "MainContent-1",
+          "content": [
+            {
+              "type": "HeroSectionEditor",
+              "props": {
+                id: "HeroSectionEditor-1",
+                styles: {
+                  backgroundColor: backgroundColors.background1.value,
+                },
+                analytics: {
+                  scope: "hero",
+                },
+              },
+            },
+          ],
+        },
+      },
+    ],
   };
 
-   if (veDocument.__?.layout) {
+  if (veDocument) {
     try {
-      data = JSON.parse(veDocument.__.layout);
+      data = JSON.parse(veDocument);
     } catch (e) {
       console.error("Failed to parse layout JSON:", e);
     }
@@ -152,19 +170,19 @@ const FitnessProgramResultsDetailPage: Template<TemplateRenderProps<FitnessLandi
 
 
   return (
-    <VisualEditorProvider 
-    templateProps={props}
+    <VisualEditorProvider
+      templateProps={props}
     // tailwindConfig={defaultThemeConfig}
     >
-    <div className="fitness-rendered-root" style={{ fontFamily: "sans-serif", padding: "40px" }}>
-      <Render
-        config={ModifiedMainConfig}
-        data={data}
-        metadata={{ streamDocument: document }}
-      />
-    </div>
+      <div className="fitness-rendered-root" style={{ fontFamily: "sans-serif", padding: "40px" }}>
+        <Render
+          config={FitnessPageConfig}
+          data={data}
+          metadata={{ streamDocument: document }}
+        />
+      </div>
     </VisualEditorProvider>
-  ); 
+  );
 
 
 

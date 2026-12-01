@@ -5,6 +5,14 @@ import { yextVisualEditorPlugin } from "@yext/visual-editor/plugin"
 
 export default defineConfig({
   plugins: [react(), yextVisualEditorPlugin(), yextSSG()],
+  optimizeDeps: {
+    esbuildOptions: {
+      target: "es2022",
+    },
+  },
+  build: {
+    target: "es2022",
+  },
 });
 
 

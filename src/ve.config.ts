@@ -1,13 +1,9 @@
 // src/ve.config.tsx
 
 import { type Config } from "@puckeditor/core";
-import "@yext/visual-editor/style.css";
-import "./index.css";
-
-// import {landingPageConfig} from "./config/LandingPage.config";
+// import "@yext/visual-editor/style.css";
+// import "./index.css";
 import {Directory, DirectoryCategoryProps, mainConfig, MainConfigProps} from "@yext/visual-editor";
-// import { HeroConfigProps } from "./components/componentConfig";
-// import { AboutSection } from "@yext/visual-editor";
 import { HeroSectionEditor, HeroSectionEditorProps } from "./components/componentsEditor/LandingPageSections/HeroSectionEditor";
 
 /**
@@ -17,20 +13,17 @@ import { HeroSectionEditor, HeroSectionEditorProps } from "./components/componen
 
 console.log("VE CONFIG LOADED");
 
- interface ModifiedMainConfigProps extends MainConfigProps, DirectoryCategoryProps {
+ interface FitnessPageConfigProps extends MainConfigProps, DirectoryCategoryProps {
  HeroSectionEditor: HeroSectionEditorProps;
 }
 
- const components: Config<ModifiedMainConfigProps>["components"] = {
-  // components: {
+ const components: Config<FitnessPageConfigProps>["components"] = {
     ...mainConfig.components,
+    Directory,
     HeroSectionEditor,
-    Directory
-    // ...AboutSection,
-    // ...DirectoryCategoryComponents
   };
 
-export const ModifiedMainConfig: Config<ModifiedMainConfigProps> = {
+export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
  components,
  categories: {
     ...mainConfig.categories,
@@ -47,10 +40,8 @@ export const ModifiedMainConfig: Config<ModifiedMainConfigProps> = {
 
 };
 
- 
-
-
-export const componentRegistry: Record<string, Config<any>> = {
-  "FitnessProgramResultsDetailPage": ModifiedMainConfig,
-  main: mainConfig,
+  
+export const componentRegistry: Record<string, Config<MainConfigProps | FitnessPageConfigProps>> = {
+  "FitnessProgramResultsDetailPage": FitnessPageConfig,
+  main: FitnessPageConfig,
 };

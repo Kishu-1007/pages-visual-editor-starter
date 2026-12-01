@@ -1,15 +1,10 @@
 
 import * as React from "react";
-import { useDocument, YextFields, toPuckFields, } from "@yext/visual-editor";
-import { useTemplateProps } from "@yext/visual-editor";
-import { useState } from "react";
-import { ComplexImage } from "../../../types/autogen";
+import { msg, YextComponentConfig, useTemplateProps, useDocument, YextFields, toPuckFields, backgroundColors, ThemeColor  } from "@yext/visual-editor";
 import { Image } from "@yext/pages-components";
 import { PuckComponent, type DefaultComponentProps, Slot } from "@puckeditor/core";
-import HeroSection from "../../layout/sections/Hero/HeroSection";
-import { YextComponentConfig } from "@yext/visual-editor";
-import { msg } from "@yext/visual-editor";
-import { backgroundColors, ThemeColor } from "@yext/visual-editor";
+// import "../index.css";
+// import "@yext/visual-editor/style.css";
 
 
 export interface HeroSectionStyles {
@@ -41,16 +36,16 @@ const heroFields: YextFields<HeroSectionEditorProps> = {
     },
   },
 
-  slots:{
-    type: "object",
-    visible: false,
-    objectFields: {
-      ContentSlot: {
-        type: "slot",
-        allow: [],
-      },
-    },
-  },
+  // slots:{
+  //   type: "object",
+  //   visible: false,
+  //   objectFields: {
+  //     ContentSlot: {
+  //       type: "slot",
+  //       allow: [],
+  //     },
+  //   },
+  // },
 
   // title: {
   //   type: "text",
@@ -79,11 +74,11 @@ export const HeroSectionComponent: PuckComponent<HeroSectionEditorProps> = ({
       style={{ backgroundColor: styles?.backgroundColor?.selectedColor }}
       data-ya-scope={analytics?.scope}
     >
-      {streamDocument?.c_heroBackgroundImage?.image && (
-        <Image image={streamDocument.c_heroBackgroundImage.image} />
+      {streamDocument?.c_heroBackgroundImage?.[0]?.image && (
+        <Image image={streamDocument.c_heroBackgroundImage[0].image} />
       )}
-      <h1>{streamDocument?.title}</h1>
-      <p>{streamDocument?.headline}</p>
+      <h1>{streamDocument?.title || "Hero Title"}</h1>
+      <p>{streamDocument?.headline || "Hero Headline (Preview)"}</p>
    
         <span className="sr-only">Editing Hero Section</span>
   
