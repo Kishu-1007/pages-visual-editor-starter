@@ -42,6 +42,6 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
 
   
 export const componentRegistry: Record<string, Config<MainConfigProps | FitnessPageConfigProps>> = {
-  "FitnessLandingPageStream": FitnessPageConfig,
+  "FitnessProgramResultsDetailPage": FitnessPageConfig,
   main: FitnessPageConfig,
 };
