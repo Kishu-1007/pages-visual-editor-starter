@@ -3,7 +3,7 @@
 import { type Config } from "@puckeditor/core";
 // import "@yext/visual-editor/style.css";
 // import "./index.css";
-import {Directory, DirectoryCategoryProps, mainConfig, MainConfigProps} from "@yext/visual-editor";
+import {Directory, DirectoryCategoryProps, mainConfig, MainConfigProps, directoryConfig, locatorConfig} from "@yext/visual-editor";
 import { HeroSectionEditor, HeroSectionEditorProps } from "./components/componentsEditor/LandingPageSections/HeroSectionEditor";
 
 /**
@@ -31,17 +31,20 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
       title: "Hero",
       components: ["HeroSectionEditor"],
     },
-    directory: {
-      title: "Directory",
-      components: ["Directory"],
-    },
+    // directory: {
+    //   title: "Directory",
+    //   components: ["Directory"],
+    // },
   },
   root: mainConfig.root,
 
 };
 
   
-export const componentRegistry: Record<string, Config<MainConfigProps | FitnessPageConfigProps>> = {
-  "FitnessProgramResultsDetailPage": FitnessPageConfig,
-  main: FitnessPageConfig,
+export const componentRegistry: Record<string, Config<any>> = {
+  FitnessProgramResultsDetailPage: FitnessPageConfig,
+  main: mainConfig,
+   // main: FitnessPageConfig,
+  directory: directoryConfig,
+  // locator: locatorConfig,
 };
