@@ -42,7 +42,7 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
 
   
 export const componentRegistry: Record<string, Config<any>> = {
-  FitnessProgramResultsDetailPage: FitnessPageConfig,
+  FitnessProgramPage: FitnessPageConfig,
   main: mainConfig,
    // main: FitnessPageConfig,
   directory: directoryConfig,

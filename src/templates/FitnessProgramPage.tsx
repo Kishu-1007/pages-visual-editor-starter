@@ -38,7 +38,7 @@ import { FitnessPageConfig } from "../ve.config";
 import { SchemaWrapper } from "@yext/pages-components";
 
 export const config: TemplateConfig = {
-  name: "FitnessProgramResultsDetailPage",
+  name: "FitnessProgramPage",
   stream: {
     $id: "FitnessLandingPageStream",
     filter: {
@@ -121,7 +121,7 @@ export const transformProps: TransformProps<TemplateProps> = async (data) => {
 
 
 
-const FitnessProgramResultsDetailPage: Template<TemplateRenderProps> = (props) => {
+const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
   const { __meta, document } = props;
   const veDocument = document.__?.layout;
 
@@ -188,4 +188,4 @@ const FitnessProgramResultsDetailPage: Template<TemplateRenderProps> = (props) =
 
 };
 
-export default FitnessProgramResultsDetailPage;
+export default FitnessProgramPage;

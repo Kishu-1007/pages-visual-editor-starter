@@ -28,7 +28,7 @@ import { componentRegistry } from "../ve.config";
 //   main: mainConfig,
 //   directory: directoryConfig,
 //   locator: locatorConfig,
-//    FitnessProgramResultsDetailPage: FitnessPageConfig,
+//    FitnessProgramPage: FitnessPageConfig,
 // };
 
 // Editor is available at /edit
