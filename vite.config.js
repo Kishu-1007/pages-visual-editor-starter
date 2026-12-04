@@ -4,7 +4,11 @@ import yextSSG from "@yext/pages/vite-plugin";
 import { yextVisualEditorPlugin } from "@yext/visual-editor/plugin"
 
 export default defineConfig({
-  plugins: [react(), yextVisualEditorPlugin(), yextSSG()],
+  plugins: [react(), yextVisualEditorPlugin({
+localEditor: {
+        enabled: true
+      },
+  }), yextSSG()],
   optimizeDeps: {
     esbuildOptions: {
       target: "es2022",

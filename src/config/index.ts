@@ -1,1 +1,0 @@
-export { landingPageConfig } from "./LandingPage.config";
