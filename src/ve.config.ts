@@ -27,9 +27,12 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
  components,
  categories: {
     ...mainConfig.categories,
-    hero: {
-      title: "Hero",
-      components: ["HeroSectionEditor"],
+    pageSections: {
+      ...mainConfig.categories?.pageSections,
+      components: [
+        ...(mainConfig.categories?.pageSections?.components || []),
+        "HeroSectionEditor",
+      ],
     },
     // directory: {
     //   title: "Directory",
@@ -42,9 +45,9 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
 
   
 export const componentRegistry: Record<string, Config<any>> = {
+  main: FitnessPageConfig,
   FitnessProgramPage: FitnessPageConfig,
-  main: mainConfig,
-   // main: FitnessPageConfig,
   directory: directoryConfig,
+   // main: FitnessPageConfig,
   // locator: locatorConfig,
 };
