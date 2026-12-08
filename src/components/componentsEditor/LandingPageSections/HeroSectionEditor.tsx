@@ -15,9 +15,9 @@ export interface HeroSectionStyles {
 export interface HeroSectionEditorProps extends DefaultComponentProps {
   styles: HeroSectionStyles;
 
-  slots: {
-    ContentSlot: Slot;
-  };
+  // slots: {
+  //   ContentSlot: Slot;
+  // };
 };
 
 
@@ -102,9 +102,9 @@ export const HeroSectionEditor: YextComponentConfig<HeroSectionEditorProps> = {
       backgroundColor: backgroundColors.background1.value,
     },
 
-    slots: {
-      ContentSlot: [],
-    },
+    // slots: {
+    //   ContentSlot: [],
+    // },
 
     analytics: {
       scope: "hero",

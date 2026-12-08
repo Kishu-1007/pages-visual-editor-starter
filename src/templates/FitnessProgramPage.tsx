@@ -1,6 +1,6 @@
 import * as React from "react";
-// import "../index.css";
-// import "@yext/visual-editor/style.css";
+import "../index.css";
+import "@yext/visual-editor/style.css";
 import { ErrorInfo, useEffect, useState } from "react";
 
 import type {
@@ -156,6 +156,7 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
         },
       },
     ],
+    zones: {},
   };
 
   if (veDocument) {
