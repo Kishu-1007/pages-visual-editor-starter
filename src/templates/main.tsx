@@ -30,6 +30,7 @@ import {
   resolveUrlTemplate,
 } from "@yext/visual-editor";
 import { AnalyticsProvider, SchemaWrapper } from "@yext/pages-components";
+import { FitnessPageConfig } from "../ve.config";
 
 export const getHeadConfig: GetHeadConfig<TemplateRenderProps> = (
   data: TemplateRenderProps
@@ -102,10 +103,10 @@ export const transformProps: TransformProps<TemplateProps> = async (props) => {
   const migratedData = migrate(
     JSON.parse(document.__.layout),
     migrationRegistry,
-    mainConfig,
+    FitnessPageConfig,
     document
   );
-  const resolvedPuckData = await resolveAllData(migratedData, mainConfig, {
+  const resolvedPuckData = await resolveAllData(migratedData, FitnessPageConfig, {
     streamDocument: document,
   });
   document.__.layout = JSON.stringify(resolvedPuckData);
@@ -147,7 +148,7 @@ const Location: Template<TemplateRenderProps> = (props) => {
       <VisualEditorProvider templateProps={props}>
         <GTMBody>
           <Render
-            config={mainConfig}
+            config={FitnessPageConfig}
             data={data}
             metadata={{ streamDocument: document }}
           />
