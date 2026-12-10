@@ -185,9 +185,6 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
       </div>
     </VisualEditorProvider>
   );
-
-
-
 };
 
 export default FitnessProgramPage;
