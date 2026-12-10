@@ -61,6 +61,7 @@ export const config: TemplateConfig = {
     localization: {
       locales: ["en_GB"],
     },
+     includeCertifiedFacts: true,
     transform: {
       replaceOptionValuesWithDisplayNames: ["paymentOptions"],
     },
