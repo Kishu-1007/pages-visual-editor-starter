@@ -103,10 +103,10 @@ export const transformProps: TransformProps<TemplateProps> = async (props) => {
   const migratedData = migrate(
     JSON.parse(document.__.layout),
     migrationRegistry,
-    FitnessPageConfig,
+    mainConfig,
     document
   );
-  const resolvedPuckData = await resolveAllData(migratedData, FitnessPageConfig, {
+  const resolvedPuckData = await resolveAllData(migratedData, mainConfig, {
     streamDocument: document,
   });
   document.__.layout = JSON.stringify(resolvedPuckData);
@@ -148,7 +148,7 @@ const Location: Template<TemplateRenderProps> = (props) => {
       <VisualEditorProvider templateProps={props}>
         <GTMBody>
           <Render
-            config={FitnessPageConfig}
+            config={mainConfig}
             data={data}
             metadata={{ streamDocument: document }}
           />

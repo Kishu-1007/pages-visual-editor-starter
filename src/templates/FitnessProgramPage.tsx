@@ -59,7 +59,7 @@ export const config: TemplateConfig = {
       "frequentlyAskedQuestions",
     ],
     localization: {
-      locales: ["en_GB"],
+      locales: ["en_GB", "en"],
     },
      includeCertifiedFacts: true,
     transform: {

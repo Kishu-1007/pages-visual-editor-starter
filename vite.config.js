@@ -5,9 +5,9 @@ import { yextVisualEditorPlugin } from "@yext/visual-editor/plugin"
 
 export default defineConfig({
   plugins: [react(), yextVisualEditorPlugin({
-localEditor: {
-        enabled: true
-      },
+// localEditor: {
+//         enabled: true
+//       },
   }), yextSSG()],
   optimizeDeps: {
     esbuildOptions: {

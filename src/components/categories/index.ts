@@ -1,1 +1,0 @@
-export { HeroCategory } from "./HeroCategory";

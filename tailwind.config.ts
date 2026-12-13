@@ -18,7 +18,7 @@ export default {
   ],
   safelist: VisualEditorThemeClassSafelist,
   theme: {
-    extend: themeResolver(projectTailwindExtensions, themeConfig),
+    extend: themeResolver(defaultThemeTailwindExtensions, defaultThemeConfig),
   },
   plugins: [],
 } satisfies Config;
