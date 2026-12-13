@@ -30,7 +30,6 @@ import {
   resolveUrlTemplate,
 } from "@yext/visual-editor";
 import { AnalyticsProvider, SchemaWrapper } from "@yext/pages-components";
-import { FitnessPageConfig } from "../ve.config";
 
 export const getHeadConfig: GetHeadConfig<TemplateRenderProps> = (
   data: TemplateRenderProps
@@ -159,4 +158,3 @@ const Location: Template<TemplateRenderProps> = (props) => {
 };
 
 export default Location;
- 

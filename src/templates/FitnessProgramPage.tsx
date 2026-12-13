@@ -62,9 +62,9 @@ export const config: TemplateConfig = {
       locales: ["en_GB", "en"],
     },
      includeCertifiedFacts: true,
-    transform: {
-      replaceOptionValuesWithDisplayNames: ["paymentOptions"],
-    },
+    // transform: {
+    //   replaceOptionValuesWithDisplayNames: ["paymentOptions"],
+    // },
   },
   additionalProperties: {
     isVETemplate: true,
@@ -136,11 +136,6 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
     },
 
     content: [
-      {
-        type: "MainContent",
-        props: {
-          id: "MainContent-1",
-          "content": [
             {
               "type": "HeroSectionEditor",
               "props": {
@@ -154,9 +149,6 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
               },
             },
           ],
-        },
-      },
-    ],
     zones: {},
   };
 
