@@ -93,7 +93,7 @@ export const HeroSectionComponent: PuckComponent<HeroSectionEditorProps> = ({
 
 
 export const HeroSectionEditor: YextComponentConfig<HeroSectionEditorProps> = {
- label: msg("components.heroSection", "Hero Section"),
+ label: msg("components.heroSection", "Hero Section Editor"),
 
   fields: toPuckFields(heroFields),
 

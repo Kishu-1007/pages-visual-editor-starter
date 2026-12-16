@@ -148,6 +148,21 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
                 },
               },
             },
+             {
+    type: "FitnessLandingHero",
+    props: {
+      id: "FitnessLandingHero-1",
+      styles: {
+        height: "large",
+        overlayOpacity: "30",
+        imagePosition: "bottom",
+        showCarouselControls: false,
+      },
+      analytics: {
+        scope: "fitnessLandingHero",
+      },
+    },
+  },
           ],
     zones: {},
   };
