@@ -6,6 +6,8 @@ import { type Config } from "@puckeditor/core";
 import {Directory, DirectoryCategoryProps, mainConfig, MainConfigProps, directoryConfig, locatorConfig} from "@yext/visual-editor";
 import { HeroSectionEditor, HeroSectionEditorProps } from "./components/componentsEditor/LandingPageSections/HeroSectionEditor";
 import { FitnessLandingHero, FitnessLandingHeroProps } from "./components/FitnessLandingHero";
+import { FitnessAboutSection, FitnessAboutSectionProps } from "./components/FitnessAboutSection";
+import { FitnessServicesSection, FitnessServicesSectionProps } from "./components/FitnessServicesSection";
 
 /**
  * Visual Editor runtime registry.
@@ -17,6 +19,8 @@ console.log("VE CONFIG LOADED");
  interface FitnessPageConfigProps extends MainConfigProps, DirectoryCategoryProps {
  HeroSectionEditor: HeroSectionEditorProps;
  FitnessLandingHero: FitnessLandingHeroProps;
+ FitnessAboutSection: FitnessAboutSectionProps;
+ FitnessServicesSection: FitnessServicesSectionProps;
 }
 
  const components: Config<FitnessPageConfigProps>["components"] = {
@@ -24,6 +28,8 @@ console.log("VE CONFIG LOADED");
     Directory,
     HeroSectionEditor,
     FitnessLandingHero,
+    FitnessAboutSection,
+    FitnessServicesSection,
   };
 
 export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
@@ -36,6 +42,8 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
         ...(mainConfig.categories?.pageSections?.components || []),
         "HeroSectionEditor",
         "FitnessLandingHero",
+        "FitnessAboutSection",
+        "FitnessServicesSection",
       ],
     },
     // directory: {
