@@ -1,33 +1,25 @@
 
 import * as React from "react";
-
-import {
-  BoltIcon,
-  ClipboardDocumentCheckIcon,
-  FireIcon,
-} from "@heroicons/react/24/outline";
-
 import {
   msg,
   YextComponentConfig,
   YextFields,
-  toPuckFields,
   YextEntityField,
   TranslatableString,
-  TranslatableRichText,
   useDocument,
   resolveComponentData,
-  getDefaultRTF,
   EntityField,
 } from "@yext/visual-editor";
-
-import { useTranslation } from "react-i18next";
-
 import {
   PuckComponent,
   type DefaultComponentProps,
 } from "@puckeditor/core";
-
+import { useTranslation } from "react-i18next";
+import {
+  ClipboardDocumentCheckIcon,
+  BoltIcon,
+  FireIcon,
+} from "@heroicons/react/24/outline";
 
 interface FitnessServicesSectionData {
   progressionTitle: YextEntityField<TranslatableString>;
@@ -40,63 +32,8 @@ interface FitnessServicesSectionData {
 
 export interface FitnessServicesSectionProps extends DefaultComponentProps {
   sideText?: string;
-  data?: FitnessServicesSectionData;
+  data: FitnessServicesSectionData;
 }
-
-const servicesFields: YextFields<FitnessServicesSectionProps> = {
-  sideText: {
-    type: "text",
-    label: msg("fields.sideText", "Side Text"),
-  },
-  data: {
-    type: "object",
-    label: msg("fields.data", "Data"),
-    objectFields: {
-      progressionTitle: {
-        type: "entityField",
-        label: msg("fields.progressionTitle", "Progression Title"),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      progressionDescription: {
-        type: "entityField",
-        label: msg("fields.progressionDescription", "Progression Description"),
-        filter: {
-          types: ["type.rich_text_v2"],
-        },
-      },
-      workoutTitle: {
-        type: "entityField",
-        label: msg("fields.workoutTitle", "Workout Title"),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      workoutDescription: {
-        type: "entityField",
-        label: msg("fields.workoutDescription", "Workout Description"),
-        filter: {
-          types: ["type.rich_text_v2"],
-        },
-      },
-      nutritionTitle: {
-        type: "entityField",
-        label: msg("fields.nutritionTitle", "Nutrition Title"),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      nutritionDescription: {
-        type: "entityField",
-        label: msg("fields.nutritionDescription", "Nutrition Description"),
-        filter: {
-          types: ["type.rich_text_v2"],
-        },
-      },
-    },
-  },
-};
 
 const defaultServiceData: FitnessServicesSectionData = {
   progressionTitle: {
@@ -140,139 +77,112 @@ const defaultServiceData: FitnessServicesSectionData = {
   },
 };
 
+const servicesFields: YextFields<FitnessServicesSectionProps> = {
+  sideText: {
+    type: "text",
+    label: msg("fields.sideText", "Side Text"),
+  },
+  data: {
+    type: "object",
+    label: msg("fields.data", "Service Content"),
+    objectFields: {
+      progressionTitle: {
+        type: "entityField",
+        label: msg("fields.progressionTitle", "Progression Title"),
+        filter: { types: ["type.string"] },
+      },
+      progressionDescription: {
+        type: "entityField",
+        label: msg(
+          "fields.progressionDescription",
+          "Progression Description"
+        ),
+        filter: { types: ["type.string"] },
+      },
+      workoutTitle: {
+        type: "entityField",
+        label: msg("fields.workoutTitle", "Workout Title"),
+        filter: { types: ["type.string"] },
+      },
+      workoutDescription: {
+        type: "entityField",
+        label: msg("fields.workoutDescription", "Workout Description"),
+        filter: { types: ["type.string"] },
+      },
+      nutritionTitle: {
+        type: "entityField",
+        label: msg("fields.nutritionTitle", "Nutrition Title"),
+        filter: { types: ["type.string"] },
+      },
+      nutritionDescription: {
+        type: "entityField",
+        label: msg(
+          "fields.nutritionDescription",
+          "Nutrition Description"
+        ),
+        filter: { types: ["type.string"] },
+      },
+    },
+  },
+};
+
 const FitnessServicesSectionComponent: PuckComponent<
   FitnessServicesSectionProps
 > = ({ data, sideText, analytics }) => {
   const streamDocument = useDocument();
   const { i18n } = useTranslation();
 
-  const locale = i18n.language;
-
+  // Protect older saved layouts that may not contain the new data object.
   const serviceData: FitnessServicesSectionData = {
     ...defaultServiceData,
     ...(data ?? {}),
   };
 
-  // Resolve constant or KG-mapped content using Yext's resolver.
-  // const progressionTitle = resolveComponentData(
-  //   data.progressionTitle,
-  //   locale,
-  //   streamDocument
-  // );
+  const resolveText = (
+    entityField: YextEntityField<TranslatableString>
+  ): string => {
+    // Do not silently display constant content when KG mode is active
+    // but the user has not selected a KG field yet.
+    if (!entityField.constantValueEnabled && !entityField.field) {
+      return "";
+    }
 
-  // const progressionDescription = resolveComponentData(
-  //   data.progressionDescription,
-  //   locale,
-  //   streamDocument
-  // );
+    return resolveComponentData(
+      entityField,
+      i18n.language,
+      streamDocument
+    );
+  };
 
-  // const workoutTitle = resolveComponentData(
-  //   data.workoutTitle,
-  //   locale,
-  //   streamDocument
-  // );
-
-  // const workoutDescription = resolveComponentData(
-  //   data.workoutDescription,
-  //   locale,
-  //   streamDocument
-  // );
-
-  // const nutritionTitle = resolveComponentData(
-  //   data.nutritionTitle,
-  //   locale,
-  //   streamDocument
-  // );
-
-  // const nutritionDescription = resolveComponentData(
-  //   data.nutritionDescription,
-  //   locale,
-  //   streamDocument
-  // );
-
-const services = [
+  const services = [
     {
       id: "progression",
-      title: resolveComponentData(
-        serviceData.progressionTitle,
-        locale,
-        streamDocument
-      ),
-      description: resolveComponentData(
-        serviceData.progressionDescription,
-        locale,
-        streamDocument
-      ),
-      icon: <ClipboardDocumentCheckIcon />,
+      title: resolveText(serviceData.progressionTitle),
+      description: resolveText(serviceData.progressionDescription),
+      titleField: serviceData.progressionTitle,
+      descriptionField: serviceData.progressionDescription,
+      icon: <ClipboardDocumentCheckIcon className="h-full w-full" />,
       style: "",
     },
     {
       id: "workout",
-      title: resolveComponentData(
-        serviceData.workoutTitle,
-        locale,
-        streamDocument
-      ),
-      description: resolveComponentData(
-        serviceData.workoutDescription,
-        locale,
-        streamDocument
-      ),
-      icon: <BoltIcon />,
+      title: resolveText(serviceData.workoutTitle),
+      description: resolveText(serviceData.workoutDescription),
+      titleField: serviceData.workoutTitle,
+      descriptionField: serviceData.workoutDescription,
+      icon: <BoltIcon className="h-full w-full" />,
       style: "style-two",
     },
     {
       id: "nutrition",
-      title: resolveComponentData(
-        serviceData.nutritionTitle,
-        locale,
-        streamDocument
-      ),
-      description: resolveComponentData(
-        serviceData.nutritionDescription,
-        locale,
-        streamDocument
-      ),
-      icon: <FireIcon />,
+      title: resolveText(serviceData.nutritionTitle),
+      description: resolveText(serviceData.nutritionDescription),
+      titleField: serviceData.nutritionTitle,
+      descriptionField: serviceData.nutritionDescription,
+      icon: <FireIcon className="h-full w-full" />,
       style: "style-three",
     },
   ];
-
-  // const services = [
-  //   {
-  //     id: "progression",
-  //     title: progressionTitle,
-  //     description: progressionDescription,
-  //     titleField: data.progressionTitle,
-  //     descriptionField: data.progressionDescription,
-  //     icon: ClipboardDocumentCheckIcon,
-  //     variant: "",
-  //     iconColor: "text-white",
-  //     textColor: "text-white",
-  //   },
-  //   {
-  //     id: "workout",
-  //     title: workoutTitle,
-  //     description: workoutDescription,
-  //     titleField: data.workoutTitle,
-  //     descriptionField: data.workoutDescription,
-  //     icon: BoltIcon,
-  //     variant: "style-two",
-  //     iconColor: "text-white",
-  //     textColor: "text-white",
-  //   },
-  //   {
-  //     id: "nutrition",
-  //     title: nutritionTitle,
-  //     description: nutritionDescription,
-  //     titleField: data.nutritionTitle,
-  //     descriptionField: data.nutritionDescription,
-  //     icon: FireIcon,
-  //     variant: "style-three",
-  //     iconColor: "text-[#222222]",
-  //     textColor: "text-[#222222]",
-  //   },
-  // ];
 
   return (
     <section
@@ -283,60 +193,44 @@ const services = [
 
       <div className="container relative z-10 mx-auto max-w-7xl lg:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
-          {services.map((service) => {
-            const titleField =
-              service.id === "progression"
-                ? serviceData.progressionTitle
-                : service.id === "workout"
-                  ? serviceData.workoutTitle
-                  : serviceData.nutritionTitle;
+          {services.map((service) => (
+            <div
+              key={service.id}
+              className={`service-block inner-box ${service.style}`}
+            >
+              <div className="inner-box relative p-6 text-center transition-all duration-300">
+                <div className="icon-box mb-4 flex items-center justify-center">
+                  <span className="flex h-24 w-24 items-center justify-center">
+                    {service.icon}
+                  </span>
+                </div>
 
-            const descriptionField =
-              service.id === "progression"
-                ? serviceData.progressionDescription
-                : service.id === "workout"
-                  ? serviceData.workoutDescription
-                  : serviceData.nutritionDescription;
+                <h4 className="mb-2 text-xl font-semibold">
+                  <EntityField
+                    displayName={`${service.id} title`}
+                    fieldId={service.titleField.field}
+                    constantValueEnabled={
+                      service.titleField.constantValueEnabled
+                    }
+                  >
+                    {service.title}
+                  </EntityField>
+                </h4>
 
-            return (
-              <div
-                key={service.id}
-                className={`service-block inner-box ${service.style}`}
-              >
-                <div className="inner-box relative p-6 text-center transition-all duration-300">
-                  <div className="icon-box mb-4 flex items-center justify-center">
-                    <span className="flex h-24 w-24 items-center justify-center">
-                      {React.cloneElement(service.icon, {
-                        className: "h-full w-full",
-                      })}
-                    </span>
-                  </div>
-
-                  <h4 className="mb-2 text-xl font-semibold">
-                    <EntityField
-                      displayName={`${service.id} title`}
-                      fieldId={titleField.field}
-                      constantValueEnabled={titleField.constantValueEnabled}
-                    >
-                      {service.title}
-                    </EntityField>
-                  </h4>
-
-                  <div className="text mb-4 text-sm text-gray-600">
-                    <EntityField
-                      displayName={`${service.id} description`}
-                      fieldId={descriptionField.field}
-                      constantValueEnabled={
-                        descriptionField.constantValueEnabled
-                      }
-                    >
-                      {service.description}
-                    </EntityField>
-                  </div>
+                <div className="text mb-4 text-sm text-gray-600">
+                  <EntityField
+                    displayName={`${service.id} description`}
+                    fieldId={service.descriptionField.field}
+                    constantValueEnabled={
+                      service.descriptionField.constantValueEnabled
+                    }
+                  >
+                    {service.description}
+                  </EntityField>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -346,8 +240,12 @@ const services = [
 export const FitnessServicesSection: YextComponentConfig<
   FitnessServicesSectionProps
 > = {
-  label: msg("components.fitnessServicesSection", "Fitness Services Section"),
-  fields: toPuckFields(servicesFields),
+  label: msg(
+    "components.fitnessServicesSection",
+    "Fitness Services Section"
+  ),
+  // Match Yext's built-in BannerSection configuration pattern.
+  fields: servicesFields,
   defaultProps: {
     sideText: "GYM",
     data: defaultServiceData,
@@ -355,7 +253,9 @@ export const FitnessServicesSection: YextComponentConfig<
       scope: "fitness-services",
     },
   },
-  render: (props) => <FitnessServicesSectionComponent {...props} />,
+  render: (props) => (
+    <FitnessServicesSectionComponent {...props} />
+  ),
 };
 
 export default FitnessServicesSection;
