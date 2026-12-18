@@ -2,18 +2,20 @@
 import * as React from "react";
 import {
   msg,
+  EntityField,
+  resolveComponentData,
+  toPuckFields,
+  useDocument,
+} from "@yext/visual-editor";
+import type {
   YextComponentConfig,
   YextFields,
   YextEntityField,
   TranslatableString,
-  toPuckFields,
-  useDocument,
-  resolveComponentData,
-  EntityField,
 } from "@yext/visual-editor";
-import {
+import type {
   PuckComponent,
-  type DefaultComponentProps,
+  DefaultComponentProps,
 } from "@puckeditor/core";
 import { useTranslation } from "react-i18next";
 import {
@@ -22,26 +24,25 @@ import {
   FireIcon,
 } from "@heroicons/react/24/outline";
 
-interface FitnessServicesSectionData {
-  progressionTitle: YextEntityField<TranslatableString>;
-  progressionDescription: YextEntityField<TranslatableString>;
-  workoutTitle: YextEntityField<TranslatableString>;
-  workoutDescription: YextEntityField<TranslatableString>;
-  nutritionTitle: YextEntityField<TranslatableString>;
-  nutritionDescription: YextEntityField<TranslatableString>;
-}
-
 export interface FitnessServicesSectionProps
   extends DefaultComponentProps {
   sideText?: string;
-  data: FitnessServicesSectionData;
+
+  progressionTitle?: YextEntityField<TranslatableString> | TranslatableString;
+  progressionDescription?: YextEntityField<TranslatableString> | TranslatableString;
+
+  workoutTitle?: YextEntityField<TranslatableString> | TranslatableString;
+  workoutDescription?: YextEntityField<TranslatableString> | TranslatableString;
+
+  nutritionTitle?: YextEntityField<TranslatableString> | TranslatableString;
+  nutritionDescription?: YextEntityField<TranslatableString> | TranslatableString;
 }
 
 /**
- * All service fields start in constant-value mode.
- * The user can switch each field to KG mode in Visual Editor.
+ * Defaults use the native Yext entityField structure.
+ * Each field starts in constant-value mode and can be switched to KG mode.
  */
-const defaultServiceData: FitnessServicesSectionData = {
+const defaultServiceData = {
   progressionTitle: {
     field: "",
     constantValue: { defaultValue: "Progression" },
@@ -55,6 +56,7 @@ const defaultServiceData: FitnessServicesSectionData = {
     },
     constantValueEnabled: true,
   },
+
   workoutTitle: {
     field: "",
     constantValue: { defaultValue: "Workout" },
@@ -68,6 +70,7 @@ const defaultServiceData: FitnessServicesSectionData = {
     },
     constantValueEnabled: true,
   },
+
   nutritionTitle: {
     field: "",
     constantValue: { defaultValue: "Nutrition" },
@@ -81,143 +84,99 @@ const defaultServiceData: FitnessServicesSectionData = {
     },
     constantValueEnabled: true,
   },
-};
+} satisfies Record<string, YextEntityField<TranslatableString>>;
 
 /**
- * Normalize a saved field value into the complete YextEntityField shape.
+ * Compatibility adapter for existing template data.
  *
- * This protects rendering against older or incomplete saved component props.
- * It does not replace repairing malformed values in the editor's stored data.
+ * The current template contains plain string props, whereas the Visual
+ * Editor's entityField control stores YextEntityField objects.
+ *
+ * Existing strings are retained as constant values. Existing Yext field
+ * objects are returned unchanged, preserving locale data and mappings.
  */
-const normalizeEntityField = (
+const asEntityField = (
   value: unknown,
   fallback: YextEntityField<TranslatableString>
 ): YextEntityField<TranslatableString> => {
-  if (!value || typeof value !== "object") {
-    return fallback;
+  if (
+    value !== null &&
+    typeof value === "object" &&
+    "field" in value &&
+    "constantValue" in value
+  ) {
+    return value as YextEntityField<TranslatableString>;
   }
 
-  const candidate = value as Partial<
-    YextEntityField<TranslatableString>
-  >;
+  if (typeof value === "string") {
+    return {
+      field: "",
+      constantValue: { defaultValue: value },
+      constantValueEnabled: true,
+    };
+  }
 
-  const constantValue =
-    candidate.constantValue &&
-    typeof candidate.constantValue === "object" &&
-    "defaultValue" in candidate.constantValue
-      ? candidate.constantValue
-      : fallback.constantValue;
+  if (
+    value !== null &&
+    typeof value === "object" &&
+    ("defaultValue" in value || "hasLocalizedValue" in value)
+  ) {
+    return {
+      field: "",
+      constantValue: value as TranslatableString,
+      constantValueEnabled: true,
+    };
+  }
 
-  return {
-    field:
-      typeof candidate.field === "string"
-        ? candidate.field
-        : "",
-    constantValue,
-    constantValueEnabled:
-      typeof candidate.constantValueEnabled === "boolean"
-        ? candidate.constantValueEnabled
-        : true,
-    ...(candidate.mappings
-      ? { mappings: candidate.mappings }
-      : {}),
-  };
+  return fallback;
 };
-
-/**
- * Normalize each nested field independently.
- * This is important when older saved layouts contain partial field values.
- */
-const normalizeServiceData = (
-  data?: Partial<FitnessServicesSectionData>
-): FitnessServicesSectionData => ({
-  progressionTitle: normalizeEntityField(
-    data?.progressionTitle,
-    defaultServiceData.progressionTitle
-  ),
-  progressionDescription: normalizeEntityField(
-    data?.progressionDescription,
-    defaultServiceData.progressionDescription
-  ),
-  workoutTitle: normalizeEntityField(
-    data?.workoutTitle,
-    defaultServiceData.workoutTitle
-  ),
-  workoutDescription: normalizeEntityField(
-    data?.workoutDescription,
-    defaultServiceData.workoutDescription
-  ),
-  nutritionTitle: normalizeEntityField(
-    data?.nutritionTitle,
-    defaultServiceData.nutritionTitle
-  ),
-  nutritionDescription: normalizeEntityField(
-    data?.nutritionDescription,
-    defaultServiceData.nutritionDescription
-  ),
-});
 
 const servicesFields: YextFields<FitnessServicesSectionProps> = {
   sideText: {
     type: "text",
     label: msg("fields.sideText", "Side Text"),
   },
-  data: {
-    type: "object",
-    label: msg("fields.data", "Service Content"),
-    objectFields: {
-      progressionTitle: {
-        type: "entityField",
-        label: msg("fields.progressionTitle", "Progression Title"),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      progressionDescription: {
-        type: "entityField",
-        label: msg(
-          "fields.progressionDescription",
-          "Progression Description"
-        ),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      workoutTitle: {
-        type: "entityField",
-        label: msg("fields.workoutTitle", "Workout Title"),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      workoutDescription: {
-        type: "entityField",
-        label: msg(
-          "fields.workoutDescription",
-          "Workout Description"
-        ),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      nutritionTitle: {
-        type: "entityField",
-        label: msg("fields.nutritionTitle", "Nutrition Title"),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-      nutritionDescription: {
-        type: "entityField",
-        label: msg(
-          "fields.nutritionDescription",
-          "Nutrition Description"
-        ),
-        filter: {
-          types: ["type.string"],
-        },
-      },
-    },
+
+  progressionTitle: {
+    type: "entityField",
+    label: msg("fields.progressionTitle", "Progression Title"),
+    filter: { types: ["type.string"] },
+  },
+  progressionDescription: {
+    type: "entityField",
+    label: msg(
+      "fields.progressionDescription",
+      "Progression Description"
+    ),
+    filter: { types: ["type.string"] },
+  },
+
+  workoutTitle: {
+    type: "entityField",
+    label: msg("fields.workoutTitle", "Workout Title"),
+    filter: { types: ["type.string"] },
+  },
+  workoutDescription: {
+    type: "entityField",
+    label: msg(
+      "fields.workoutDescription",
+      "Workout Description"
+    ),
+    filter: { types: ["type.string"] },
+  },
+
+  nutritionTitle: {
+    type: "entityField",
+    label: msg("fields.nutritionTitle", "Nutrition Title"),
+    filter: { types: ["type.string"] },
+  },
+  nutritionDescription: {
+    type: "entityField",
+    label: msg(
+      "fields.nutritionDescription",
+      "Nutrition Description"
+    ),
+    filter: { types: ["type.string"] },
   },
 };
 
@@ -233,49 +192,67 @@ type ServiceDefinition = {
 
 const FitnessServicesSectionComponent: PuckComponent<
   FitnessServicesSectionProps
-> = ({ data, sideText, analytics }) => {
+> = (props) => {
+  const {
+    sideText,
+    analytics,
+    progressionTitle,
+    progressionDescription,
+    workoutTitle,
+    workoutDescription,
+    nutritionTitle,
+    nutritionDescription,
+  } = props;
+
   const streamDocument = useDocument();
   const { i18n } = useTranslation();
 
-  const serviceData = normalizeServiceData(data);
+  // Resolve each field without changing the original Yext field object.
+  const serviceFields = {
+    progressionTitle: asEntityField(
+      progressionTitle,
+      defaultServiceData.progressionTitle
+    ),
+    progressionDescription: asEntityField(
+      progressionDescription,
+      defaultServiceData.progressionDescription
+    ),
+    workoutTitle: asEntityField(
+      workoutTitle,
+      defaultServiceData.workoutTitle
+    ),
+    workoutDescription: asEntityField(
+      workoutDescription,
+      defaultServiceData.workoutDescription
+    ),
+    nutritionTitle: asEntityField(
+      nutritionTitle,
+      defaultServiceData.nutritionTitle
+    ),
+    nutritionDescription: asEntityField(
+      nutritionDescription,
+      defaultServiceData.nutritionDescription
+    ),
+  };
 
-  /**
-   * Resolve a Yext entity field to plain text.
-   *
-   * In KG mode, an empty field selection must remain empty.
-   * It must not silently display the constant fallback.
-   */
   const resolveText = (
-    entityField: YextEntityField<TranslatableString>
+    field: YextEntityField<TranslatableString>
   ): string => {
-    if (
-      entityField.constantValueEnabled === false &&
-      !entityField.field
-    ) {
-      return "";
-    }
-
-    const result = resolveComponentData(
-      entityField,
+    return resolveComponentData(
+      field,
       i18n.language,
       streamDocument,
-      {
-        output: "plainText",
-      }
+      { output: "plainText" }
     );
-
-    return typeof result === "string" ? result : "";
   };
 
   const services: ServiceDefinition[] = [
     {
       id: "progression",
-      title: resolveText(serviceData.progressionTitle),
-      description: resolveText(
-        serviceData.progressionDescription
-      ),
-      titleField: serviceData.progressionTitle,
-      descriptionField: serviceData.progressionDescription,
+      title: resolveText(serviceFields.progressionTitle),
+      description: resolveText(serviceFields.progressionDescription),
+      titleField: serviceFields.progressionTitle,
+      descriptionField: serviceFields.progressionDescription,
       icon: (
         <ClipboardDocumentCheckIcon
           className="h-full w-full"
@@ -286,12 +263,10 @@ const FitnessServicesSectionComponent: PuckComponent<
     },
     {
       id: "workout",
-      title: resolveText(serviceData.workoutTitle),
-      description: resolveText(
-        serviceData.workoutDescription
-      ),
-      titleField: serviceData.workoutTitle,
-      descriptionField: serviceData.workoutDescription,
+      title: resolveText(serviceFields.workoutTitle),
+      description: resolveText(serviceFields.workoutDescription),
+      titleField: serviceFields.workoutTitle,
+      descriptionField: serviceFields.workoutDescription,
       icon: (
         <BoltIcon
           className="h-full w-full"
@@ -302,12 +277,10 @@ const FitnessServicesSectionComponent: PuckComponent<
     },
     {
       id: "nutrition",
-      title: resolveText(serviceData.nutritionTitle),
-      description: resolveText(
-        serviceData.nutritionDescription
-      ),
-      titleField: serviceData.nutritionTitle,
-      descriptionField: serviceData.nutritionDescription,
+      title: resolveText(serviceFields.nutritionTitle),
+      description: resolveText(serviceFields.nutritionDescription),
+      titleField: serviceFields.nutritionTitle,
+      descriptionField: serviceFields.nutritionDescription,
       icon: (
         <FireIcon
           className="h-full w-full"
@@ -381,14 +354,13 @@ export const FitnessServicesSection: YextComponentConfig<
     "Fitness Services Section"
   ),
 
-  // Convert nested Yext entityField definitions for Puck.
   fields: toPuckFields(servicesFields),
 
   defaultProps: {
     sideText: "GYM",
-    data: defaultServiceData,
+    ...defaultServiceData,
     analytics: {
-      scope: "fitness-services",
+      scope: "fitnessServices",
     },
   },
 
