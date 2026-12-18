@@ -191,7 +191,6 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
   type: "FitnessServicesSection",
   props: {
     id: "FitnessServicesSection-1",
-    ...{
       sideText: "GYM",
       progressionTitle: "Progression",
       progressionDescription:
@@ -202,7 +201,6 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
       nutritionTitle: "Nutrition",
       nutritionDescription:
         "The point of using Lorem Ipsum is that it has pi motive re-or-less for normal distribution.",
-    },
     analytics: { scope: "fitnessServices" },
   },
 },

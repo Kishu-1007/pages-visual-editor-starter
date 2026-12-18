@@ -8,6 +8,7 @@ import {
   YextFields,
   toPuckFields,
   useDocument,
+  YextEntityField
 } from "@yext/visual-editor";
 
 import { Image } from "@yext/pages-components";
