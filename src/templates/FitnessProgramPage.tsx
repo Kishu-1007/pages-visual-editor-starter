@@ -36,6 +36,7 @@ import FitnessLandingPage from "../types/autogen";
 import { Render, resolveAllData } from "@puckeditor/core";
 import { FitnessPageConfig } from "../ve.config";
 import { SchemaWrapper } from "@yext/pages-components";
+import { defaultHeroData } from "../components/FitnessLandingHero";
 
 export const config: TemplateConfig = {
   name: "FitnessProgramPage",
@@ -148,21 +149,21 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
           },
         },
       },
-      {
-        type: "FitnessLandingHero",
-        props: {
-          id: "FitnessLandingHero-1",
-          styles: {
-            height: "large",
-            overlayOpacity: "30",
-            imagePosition: "bottom",
-            showCarouselControls: false,
-          },
-          analytics: {
-            scope: "fitnessLandingHero",
-          },
-        },
-      },
+      // {
+      //   type: "FitnessLandingHero",
+      //   props: {
+      //     id: "FitnessLandingHero-1",
+      //     styles: {
+      //       height: "large",
+      //       overlayOpacity: "30",
+      //       imagePosition: "bottom",
+      //       showCarouselControls: false,
+      //     },
+      //     analytics: {
+      //       scope: "fitnessLandingHero",
+      //     },
+      //   },
+      // },
 
       {
         type: "FitnessAboutSection",
@@ -326,6 +327,28 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
 
           analytics: {
             scope: "fitnessServices",
+          },
+        },
+      },
+
+      {
+        type: "FitnessLandingHero",
+        props: {
+          id: "FitnessLandingHero-1",
+
+          data: defaultHeroData,
+
+          styles: {
+            height: "large",
+            overlayOpacity: "30",
+            imagePosition: "bottom",
+            showCarouselControls: false,
+          },
+
+          liveVisibility: true,
+
+          analytics: {
+            scope: "fitnessLandingHero",
           },
         },
       },

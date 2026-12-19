@@ -4,20 +4,28 @@ import { useState } from "react";
 
 import {
   msg,
-  YextComponentConfig,
-  YextFields,
+  EntityField,
+  resolveComponentData,
+  VisibilityWrapper,
   toPuckFields,
   useDocument,
-  YextEntityField
+} from "@yext/visual-editor";
+
+import type {
+  YextComponentConfig,
+  YextFields,
+  YextEntityField,
+  TranslatableString,
 } from "@yext/visual-editor";
 
 import { Image } from "@yext/pages-components";
+
 import {
   PuckComponent,
   type DefaultComponentProps,
 } from "@puckeditor/core";
 
-
+import { useTranslation } from "react-i18next";
 
 import FitnessLandingPage, {
   ComplexImage,
@@ -27,17 +35,84 @@ type HeroHeight = "standard" | "large" | "extraLarge";
 type OverlayOpacity = "20" | "30" | "40" | "50";
 type ImagePosition = "center" | "bottom";
 
-export interface FitnessLandingHeroProps extends DefaultComponentProps {
+type FitnessLandingHeroData = {
+  headline: YextEntityField<TranslatableString>;
+  title: YextEntityField<TranslatableString>;
+  tagLine: YextEntityField<TranslatableString>;
+};
+
+export interface FitnessLandingHeroProps
+  extends DefaultComponentProps {
+  data: FitnessLandingHeroData;
+
   styles: {
     height: HeroHeight;
     overlayOpacity: OverlayOpacity;
     imagePosition: ImagePosition;
     showCarouselControls: boolean;
-    liveVisibility: boolean;
   };
+
+  liveVisibility: boolean;
 }
 
+export const defaultHeroData: FitnessLandingHeroData = {
+  headline: {
+    field: "",
+    constantValue: {
+      defaultValue: "YOUR FITNESS JOURNEY",
+    },
+    constantValueEnabled: true,
+  },
+
+  title: {
+    field: "",
+    constantValue: {
+      defaultValue: "Build Strength. Transform Your Life.",
+    },
+    constantValueEnabled: true,
+  },
+
+  tagLine: {
+    field: "",
+    constantValue: {
+      defaultValue:
+        "Achieve your goals with expert guidance and a fitness programme built around you.",
+    },
+    constantValueEnabled: true,
+  },
+};
+
 const heroFields: YextFields<FitnessLandingHeroProps> = {
+  data: {
+    type: "object",
+    label: msg("fields.data", "Hero Content"),
+    objectFields: {
+      headline: {
+        type: "entityField",
+        label: msg("fields.headline", "Headline"),
+        filter: {
+          types: ["type.string"],
+        },
+      },
+
+      title: {
+        type: "entityField",
+        label: msg("fields.title", "Title"),
+        filter: {
+          types: ["type.string"],
+        },
+      },
+
+      tagLine: {
+        type: "entityField",
+        label: msg("fields.tagLine", "Tagline"),
+        filter: {
+          types: ["type.string"],
+        },
+      },
+    },
+  },
+
   styles: {
     type: "object",
     label: msg("fields.styles", "Styles"),
@@ -51,6 +126,7 @@ const heroFields: YextFields<FitnessLandingHeroProps> = {
           { label: "Extra Large", value: "extraLarge" },
         ],
       },
+
       overlayOpacity: {
         type: "radio",
         label: msg("fields.overlayOpacity", "Image Overlay"),
@@ -61,6 +137,7 @@ const heroFields: YextFields<FitnessLandingHeroProps> = {
           { label: "50%", value: "50" },
         ],
       },
+
       imagePosition: {
         type: "radio",
         label: msg("fields.imagePosition", "Image Position"),
@@ -69,6 +146,7 @@ const heroFields: YextFields<FitnessLandingHeroProps> = {
           { label: "Bottom", value: "bottom" },
         ],
       },
+
       showCarouselControls: {
         type: "radio",
         label: msg("fields.carouselControls", "Show Carousel Controls"),
@@ -77,15 +155,22 @@ const heroFields: YextFields<FitnessLandingHeroProps> = {
           { label: "Hide", value: false },
         ],
       },
-      liveVisibility: {
-        type: "radio",
+    },
+  },
+
+  liveVisibility: {
+    type: "radio",
     label: msg("fields.visibleOnLivePage", "Visible on Live Page"),
     options: [
-      { label: msg("fields.options.show", "Show"), value: true },
-      { label: msg("fields.options.hide", "Hide"), value: false },
+      {
+        label: msg("fields.options.show", "Show"),
+        value: true,
+      },
+      {
+        label: msg("fields.options.hide", "Hide"),
+        value: false,
+      },
     ],
-  },
-    },
   },
 };
 
@@ -97,12 +182,36 @@ const heightClasses: Record<HeroHeight, string> = {
 
 const FitnessLandingHeroComponent: PuckComponent<
   FitnessLandingHeroProps
-> = ({ styles, analytics }) => {
-  // Read the current entity through the Yext Visual Editor provider.
+> = (props) => {
+  const {
+    data,
+    styles,
+    liveVisibility,
+    analytics,
+    puck,
+  } = props;
+
   const profile = useDocument<FitnessLandingPage>();
+  const { i18n } = useTranslation();
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const heroData: FitnessLandingHeroData = {
+    ...defaultHeroData,
+    ...(data ?? {}),
+  };
+
+  const resolveText = (
+    field: YextEntityField<TranslatableString>
+  ): string =>
+    resolveComponentData(
+      field,
+      i18n.language,
+      profile,
+      { output: "plainText" }
+    );
+
+  // Preserve the existing Knowledge Graph image-list source.
   const images: ComplexImage[] =
     profile.c_heroBackgroundImage ?? [];
 
@@ -121,131 +230,161 @@ const FitnessLandingHeroComponent: PuckComponent<
     );
   };
 
+  // Preserve the existing CTA and slug fallback behaviour.
   const ctaUrl =
     profile.c_primaryCTA?.link ||
     (profile.slug ? `/${profile.slug}` : undefined);
 
   return (
-    <section
-      className={`relative overflow-hidden bg-black ${heightClasses[styles.height]}`}
-      data-ya-scope={analytics?.scope}
+    <VisibilityWrapper
+      liveVisibility={liveVisibility}
+      isEditing={puck.isEditing ?? false}
+      iconSize="md"
     >
-      {hasImages ? (
-        images.map((photo, index) => (
-          <div
-            key={`${photo.image.url}-${index}`}
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              index === currentIndex
-                ? "z-0 opacity-100"
-                : "pointer-events-none z-0 opacity-0"
-            }`}
-            aria-hidden={index !== currentIndex}
-          >
-            <div className="absolute inset-0">
-              <Image
-                image={photo.image}
-                className="h-full w-full"
-                style={{
-                  objectFit: "cover",
-                  objectPosition: styles.imagePosition,
-                }}
-                loading={index === 0 ? "eager" : "lazy"}
-              />
+      <section
+        className={`relative overflow-hidden bg-black ${
+          heightClasses[styles.height]
+        }`}
+        data-ya-scope={analytics?.scope}
+      >
+        {hasImages ? (
+          images.map((photo, index) => (
+            <div
+              key={`${photo.image.url}-${index}`}
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                index === currentIndex
+                  ? "z-0 opacity-100"
+                  : "pointer-events-none z-0 opacity-0"
+              }`}
+              aria-hidden={index !== currentIndex}
+            >
+              <div className="absolute inset-0">
+                <Image
+                  image={photo.image}
+                  className="h-full w-full"
+                  style={{
+                    objectFit: "cover",
+                    objectPosition: styles.imagePosition,
+                  }}
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+              </div>
             </div>
-          </div>
-        ))
-      ) : (
-        <div className="absolute inset-0 bg-black" />
-      )}
+          ))
+        ) : (
+          <div className="absolute inset-0 bg-black" />
+        )}
 
-      {/* Image overlay */}
-      <div
-        className="absolute inset-0 z-10 bg-black"
-        style={{
-          opacity: Number(styles.overlayOpacity) / 100,
-        }}
-      />
+        <div
+          className="absolute inset-0 z-10 bg-black"
+          style={{
+            opacity: Number(styles.overlayOpacity) / 100,
+          }}
+        />
 
-      {/* Hero content */}
-      <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-8">
-        <div className="hidden w-1/3 lg:block" />
+        <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-8">
+          <div className="hidden w-1/3 lg:block" />
 
-        <div className="w-full text-white lg:w-2/3 lg:pl-32">
-          {profile.headline && (
+          <div className="w-full text-white lg:w-2/3 lg:pl-32">
             <p className="mb-4 text-sm font-light uppercase tracking-wide">
-              {profile.headline}
-            </p>
-          )}
-
-          {profile.title && (
-            <h1 className="mb-6 max-w-xl text-4xl font-extrabold leading-tight md:text-8xl">
-              {profile.title}
-            </h1>
-          )}
-
-          {profile.c_tagLine && (
-            <p className="mb-8 max-w-lg text-xl font-light md:text-2xl">
-              {profile.c_tagLine}
-            </p>
-          )}
-
-          {profile.c_primaryCTA?.label && ctaUrl && (
-            <span className="btn-three-outer">
-              <a
-                href={ctaUrl}
-                className="btn-style-three inline-block rounded-lg bg-white/90 px-8 py-3 font-semibold text-white shadow-lg transition duration-300"
+              <EntityField
+                displayName="Headline"
+                fieldId={heroData.headline.field}
+                constantValueEnabled={
+                  heroData.headline.constantValueEnabled
+                }
               >
-                <span className="txt">
-                  {profile.c_primaryCTA.label}
-                </span>
-              </a>
-            </span>
-          )}
-        </div>
-      </div>
+                {resolveText(heroData.headline)}
+              </EntityField>
+            </p>
 
-      {/* Image carousel controls */}
-      {styles.showCarouselControls && hasMultipleImages && (
-        <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 gap-4">
-          <button
-            type="button"
-            onClick={previous}
-            aria-label="Previous hero image"
-            className="rounded bg-white/80 px-4 py-2 text-gray-900 hover:bg-white"
-          >
-            PREV
-          </button>
+            <h1 className="mb-6 max-w-xl text-4xl font-extrabold leading-tight md:text-8xl">
+              <EntityField
+                displayName="Title"
+                fieldId={heroData.title.field}
+                constantValueEnabled={
+                  heroData.title.constantValueEnabled
+                }
+              >
+                {resolveText(heroData.title)}
+              </EntityField>
+            </h1>
 
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next hero image"
-            className="rounded bg-white/80 px-4 py-2 text-gray-900 hover:bg-white"
-          >
-            NEXT
-          </button>
+            <p className="mb-8 max-w-lg text-xl font-light md:text-2xl">
+              <EntityField
+                displayName="Tagline"
+                fieldId={heroData.tagLine.field}
+                constantValueEnabled={
+                  heroData.tagLine.constantValueEnabled
+                }
+              >
+                {resolveText(heroData.tagLine)}
+              </EntityField>
+            </p>
+
+            {profile.c_primaryCTA?.label && ctaUrl && (
+              <span className="btn-three-outer">
+                <a
+                  href={ctaUrl}
+                  className="btn-style-three inline-block rounded-lg bg-white/90 px-8 py-3 font-semibold text-white shadow-lg transition duration-300"
+                >
+                  <span className="txt">
+                    {profile.c_primaryCTA.label}
+                  </span>
+                </a>
+              </span>
+            )}
+          </div>
         </div>
-      )}
-    </section>
+
+        {styles.showCarouselControls && hasMultipleImages && (
+          <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 gap-4">
+            <button
+              type="button"
+              onClick={previous}
+              aria-label="Previous hero image"
+              className="rounded bg-white/80 px-4 py-2 text-gray-900 hover:bg-white"
+            >
+              PREV
+            </button>
+
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next hero image"
+              className="rounded bg-white/80 px-4 py-2 text-gray-900 hover:bg-white"
+            >
+              NEXT
+            </button>
+          </div>
+        )}
+      </section>
+    </VisibilityWrapper>
   );
 };
 
 export const FitnessLandingHero: YextComponentConfig<
   FitnessLandingHeroProps
 > = {
-  label: msg("components.fitnessLandingHero", "Fitness Landing Hero"),
+  label: msg(
+    "components.fitnessLandingHero",
+    "Fitness Landing Hero"
+  ),
 
   fields: toPuckFields(heroFields),
 
   defaultProps: {
+    data: defaultHeroData,
+
     styles: {
       height: "large",
       overlayOpacity: "30",
       imagePosition: "bottom",
       showCarouselControls: false,
-      liveVisibility: true,
-
     },
+
+    liveVisibility: true,
+
     analytics: {
       scope: "fitnessLandingHero",
     },
