@@ -187,23 +187,73 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
           },
         },
       },
+
       {
-  type: "FitnessServicesSection",
-  props: {
-    id: "FitnessServicesSection-1",
-      sideText: "GYM",
-      progressionTitle: "Progression",
-      progressionDescription:
-        "The point of using Lorem Ipsum is that it has pi motive re-or-less for normal distribution.",
-      workoutTitle: "Workout",
-      workoutDescription:
-        "The point of using Lorem Ipsum is that it has pi motive re-or-less for normal distribution.",
-      nutritionTitle: "Nutrition",
-      nutritionDescription:
-        "The point of using Lorem Ipsum is that it has pi motive re-or-less for normal distribution.",
-    analytics: { scope: "fitnessServices" },
-  },
-},
+        type: "FitnessServicesSection",
+        props: {
+          id: "FitnessServicesSection-1",
+
+          sideText: "GYM",
+
+          data: {
+            progressionTitle: {
+              field: "",
+              constantValue: {
+                defaultValue: "Progression",
+              },
+              constantValueEnabled: true,
+            },
+
+            progressionDescription: {
+              field: "",
+              constantValue: {
+                defaultValue:
+                  "The point of using Lorem Ipsum is that it has pi motive re-or-less for normal distribution.",
+              },
+              constantValueEnabled: true,
+            },
+
+            workoutTitle: {
+              field: "",
+              constantValue: {
+                defaultValue: "Workout",
+              },
+              constantValueEnabled: true,
+            },
+
+            workoutDescription: {
+              field: "",
+              constantValue: {
+                defaultValue:
+                  "The point of using Lorem Ipsum is that it has pi motive re-or-less for normal distribution.",
+              },
+              constantValueEnabled: true,
+            },
+
+            nutritionTitle: {
+              field: "",
+              constantValue: {
+                defaultValue: "Nutrition",
+              },
+              constantValueEnabled: true,
+            },
+
+            nutritionDescription: {
+              field: "",
+              constantValue: {
+                defaultValue:
+                  "The point of using Lorem Ipsum is that it has pi motive re-or-less for normal distribution.",
+              },
+              constantValueEnabled: true,
+            },
+          },
+
+          analytics: {
+            scope: "fitnessServices",
+          },
+        },
+      },
+
     ],
     zones: {},
   };
