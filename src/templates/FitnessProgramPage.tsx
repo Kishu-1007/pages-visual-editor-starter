@@ -163,30 +163,106 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
           },
         },
       },
+
       {
         type: "FitnessAboutSection",
         props: {
           id: "FitnessAboutSection-1",
-          eyebrow: "Fitness All About",
-          heading: "What is Functional",
-          highlightedText:
-            "Kick your feet up! With a gym designed around you,\nwe think you’ll love it here.",
-          description:
-            "Our state of the art gyms provide you with a great place to work out in, whether you are there to burn off some calories or are training for something more specific. Why not visit your nearest Gym Center and take a look? We’re here to help you!",
-          firstFeatureTitle: "Free Fitness Training",
-          firstFeatureDescription:
-            "Train with the best experts in bodybuilding field.",
-          secondFeatureTitle: "Cardio and Strength",
-          secondFeatureDescription:
-            "Our personal trainers will help you find a perfect workout.",
-          imageUrl:
-            "https://expert-themes.com/html/gym/images/resource/about-1.png",
-          imageAlt: "About Gym",
+
+          data: {
+            eyebrow: {
+              field: "",
+              constantValue: {
+                defaultValue: "Fitness All About",
+              },
+              constantValueEnabled: true,
+            },
+
+            heading: {
+              field: "",
+              constantValue: {
+                defaultValue: "What is Functional",
+              },
+              constantValueEnabled: true,
+            },
+
+            highlightedText: {
+              field: "",
+              constantValue: {
+                defaultValue:
+                  "Kick your feet up! With a gym designed around you,\nwe think you’ll love it here.",
+              },
+              constantValueEnabled: true,
+            },
+
+            description: {
+              field: "",
+              constantValue: {
+                defaultValue:
+                  "Our state of the art gyms provide you with a great place to work out in, whether you are there to burn off some calories or are training for something more specific. Why not visit your nearest Gym Center and take a look? We’re here to help you!",
+              },
+              constantValueEnabled: true,
+            },
+
+            firstFeatureTitle: {
+              field: "",
+              constantValue: {
+                defaultValue: "Free Fitness Training",
+              },
+              constantValueEnabled: true,
+            },
+
+            firstFeatureDescription: {
+              field: "",
+              constantValue: {
+                defaultValue:
+                  "Train with the best experts in bodybuilding field.",
+              },
+              constantValueEnabled: true,
+            },
+
+            secondFeatureTitle: {
+              field: "",
+              constantValue: {
+                defaultValue: "Cardio and Strength",
+              },
+              constantValueEnabled: true,
+            },
+
+            secondFeatureDescription: {
+              field: "",
+              constantValue: {
+                defaultValue:
+                  "Our personal trainers will help you find a perfect workout.",
+              },
+              constantValueEnabled: true,
+            },
+
+            image: {
+              field: "",
+              constantValue: {
+                url: "https://expert-themes.com/html/gym/images/resource/about-1.png",
+                height: 640,
+                width: 640,
+              },
+              constantValueEnabled: true,
+            },
+
+            imageAlt: {
+              field: "",
+              constantValue: {
+                defaultValue: "About Gym",
+              },
+              constantValueEnabled: true,
+            },
+          },
+
           analytics: {
             scope: "fitnessAboutSection",
           },
         },
       },
+
 
       {
         type: "FitnessServicesSection",
