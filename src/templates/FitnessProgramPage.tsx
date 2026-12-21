@@ -37,6 +37,7 @@ import { Render, resolveAllData } from "@puckeditor/core";
 import { FitnessPageConfig } from "../ve.config";
 import { SchemaWrapper } from "@yext/pages-components";
 import { defaultHeroData } from "../components/FitnessLandingHero";
+import { FitnessTestimonialsSection, testimonialSource} from "../components/FitnessTestimonialsSection";
 
 export const config: TemplateConfig = {
   name: "FitnessProgramPage",
@@ -264,7 +265,6 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
         },
       },
 
-
       {
         type: "FitnessServicesSection",
         props: {
@@ -352,6 +352,13 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
           },
         },
       },
+
+      {
+  type: "FitnessTestimonialsSection",
+  props: {
+    testimonials: testimonialSource.defaultValue,
+  },
+}
 
     ],
     zones: {},
