@@ -9,6 +9,7 @@ import { FitnessLandingHero, FitnessLandingHeroProps } from "./components/Fitnes
 import { FitnessAboutSection, FitnessAboutSectionProps } from "./components/FitnessAboutSection";
 import { FitnessServicesSection, FitnessServicesSectionProps } from "./components/FitnessServicesSection";
 import { FitnessTestimonialsSection, FitnessTestimonialsSectionProps } from "./components/FitnessTestimonialsSection";
+import { FitnessContactMapSection, FitnessContactMapSectionProps } from "./components/FitnessContactMapSection";
 
 /**
  * Visual Editor runtime registry.
@@ -23,6 +24,7 @@ console.log("VE CONFIG LOADED");
  FitnessAboutSection: FitnessAboutSectionProps;
  FitnessServicesSection: FitnessServicesSectionProps;
  FitnessTestimonialsSection: FitnessTestimonialsSectionProps;
+  FitnessContactMapSection: FitnessContactMapSectionProps;
 }
 
  const components: Config<FitnessPageConfigProps>["components"] = {
@@ -33,6 +35,7 @@ console.log("VE CONFIG LOADED");
     FitnessAboutSection,
     FitnessServicesSection,
     FitnessTestimonialsSection,
+    FitnessContactMapSection,
   };
 
 export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
@@ -48,6 +51,7 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
         "FitnessAboutSection",
         "FitnessServicesSection",
         "FitnessTestimonialsSection",
+        "FitnessContactMapSection",
       ],
     },
     // directory: {

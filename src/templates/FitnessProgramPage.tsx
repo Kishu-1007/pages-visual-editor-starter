@@ -37,7 +37,8 @@ import { Render, resolveAllData } from "@puckeditor/core";
 import { FitnessPageConfig } from "../ve.config";
 import { SchemaWrapper } from "@yext/pages-components";
 import { defaultHeroData } from "../components/FitnessLandingHero";
-import { FitnessTestimonialsSection, testimonialSource} from "../components/FitnessTestimonialsSection";
+import { FitnessTestimonialsSection, testimonialSource } from "../components/FitnessTestimonialsSection";
+import { FitnessContactMapSection } from "../components/FitnessContactMapSection";
 
 export const config: TemplateConfig = {
   name: "FitnessProgramPage",
@@ -354,11 +355,27 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
       },
 
       {
-  type: "FitnessTestimonialsSection",
-  props: {
-    testimonials: testimonialSource.defaultValue,
-  },
-}
+        type: "FitnessTestimonialsSection",
+        props: {
+          testimonials: testimonialSource.defaultValue,
+        },
+      },
+
+      {
+        type: "FitnessContactMapSection",
+        props: {
+          id: "FitnessContactMapSection-1",
+          data: {
+            mapEmbedUrl: "https://www.google.com/maps/embed?...",
+            image: {
+              url: "https://expert-themes.com/html/gym/images/resource/info.jpg"
+            },
+            location: "27 Division St, New York, USA",
+            phone: "+1 (044) 123 456 789",
+            email: "info@example.com"
+          }
+        }
+      }
 
     ],
     zones: {},
@@ -380,7 +397,10 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
       templateProps={props}
     // tailwindConfig={defaultThemeConfig}
     >
-      <div className="fitness-rendered-root" style={{ fontFamily: "sans-serif", padding: "40px" }}>
+      <div className="fitness-rendered-root" style={{
+        fontFamily: "sans-serif",
+        // padding: "40px"
+      }}>
         <Render
           config={FitnessPageConfig}
           data={data}
