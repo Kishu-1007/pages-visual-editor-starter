@@ -39,6 +39,7 @@ import { SchemaWrapper } from "@yext/pages-components";
 import { defaultHeroData } from "../components/FitnessLandingHero";
 import { FitnessTestimonialsSection, testimonialSource } from "../components/FitnessTestimonialsSection";
 import { FitnessContactMapSection } from "../components/FitnessContactMapSection";
+import { defaultContactFormData } from "../components/FitnessContactFormSection";
 
 export const config: TemplateConfig = {
   name: "FitnessProgramPage",
@@ -375,7 +376,19 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
             email: "info@example.com"
           }
         }
-      }
+      },
+
+      {
+  type: "FitnessContactFormSection",
+  props: {
+    id: "FitnessContactFormSection-1",
+    data: 
+    {
+      // Uses the component's default values.
+      defaultContactFormData
+    },
+  },
+}
 
     ],
     zones: {},
