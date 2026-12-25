@@ -133,8 +133,8 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
   // console.log("veDocument:", veDocument);
 
   let data: any = {
-    "root": {
-      "props": {
+    root: {
+      props: {
 
       },
     },

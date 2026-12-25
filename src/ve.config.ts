@@ -20,7 +20,7 @@ import { FitnessContactFormSection, FitnessContactFormSectionProps } from "./com
 
 console.log("VE CONFIG LOADED");
 
- interface FitnessPageConfigProps extends MainConfigProps, DirectoryCategoryProps {
+ interface FitnessPageConfigProps extends MainConfigProps {
  HeroSectionEditor: HeroSectionEditorProps;
  FitnessLandingHero: FitnessLandingHeroProps;
  FitnessAboutSection: FitnessAboutSectionProps;
@@ -36,7 +36,7 @@ interface RestaurantPageConfigProps extends MainConfigProps {
 
  const components: Config<FitnessPageConfigProps>["components"] = {
     ...mainConfig.components,
-    Directory,
+    // Directory,
     HeroSectionEditor,
     FitnessLandingHero,
     FitnessAboutSection,
