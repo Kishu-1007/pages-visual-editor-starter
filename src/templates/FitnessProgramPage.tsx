@@ -379,16 +379,16 @@ const FitnessProgramPage: Template<TemplateRenderProps> = (props) => {
       },
 
       {
-  type: "FitnessContactFormSection",
-  props: {
-    id: "FitnessContactFormSection-1",
-    data: 
-    {
-      // Uses the component's default values.
-      defaultContactFormData
-    },
-  },
-}
+        type: "FitnessContactFormSection",
+        props: {
+          id: "FitnessContactFormSection-1",
+          data:
+          {
+            // Uses the component's default values.
+            defaultContactFormData
+          },
+        },
+      }
 
     ],
     zones: {},

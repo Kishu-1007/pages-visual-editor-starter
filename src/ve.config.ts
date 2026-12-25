@@ -3,7 +3,7 @@
 import { type Config } from "@puckeditor/core";
 // import "@yext/visual-editor/style.css";
 // import "./index.css";
-import {Directory, DirectoryCategoryProps, mainConfig, MainConfigProps, directoryConfig, locatorConfig} from "@yext/visual-editor";
+import {Directory, DirectoryCategoryProps, mainConfig, MainConfigProps, directoryConfig, ExpandedHeader, ExpandedHeaderProps} from "@yext/visual-editor";
 import { HeroSectionEditor, HeroSectionEditorProps } from "./components/componentsEditor/LandingPageSections/HeroSectionEditor";
 import { FitnessLandingHero, FitnessLandingHeroProps } from "./components/FitnessLandingHero";
 import { FitnessAboutSection, FitnessAboutSectionProps } from "./components/FitnessAboutSection";
@@ -11,6 +11,7 @@ import { FitnessServicesSection, FitnessServicesSectionProps } from "./component
 import { FitnessTestimonialsSection, FitnessTestimonialsSectionProps } from "./components/FitnessTestimonialsSection";
 import { FitnessContactMapSection, FitnessContactMapSectionProps } from "./components/FitnessContactMapSection";
 import { FitnessContactFormSection, FitnessContactFormSectionProps } from "./components/FitnessContactFormSection";
+
 
 /**
  * Visual Editor runtime registry.
@@ -27,6 +28,10 @@ console.log("VE CONFIG LOADED");
  FitnessTestimonialsSection: FitnessTestimonialsSectionProps;
  FitnessContactMapSection: FitnessContactMapSectionProps;
  FitnessContactFormSection: FitnessContactFormSectionProps;
+}
+
+interface RestaurantPageConfigProps extends MainConfigProps {
+  ExpandedHeader: ExpandedHeaderProps;
 }
 
  const components: Config<FitnessPageConfigProps>["components"] = {
@@ -58,20 +63,36 @@ export const FitnessPageConfig: Config<FitnessPageConfigProps> = {
         "FitnessContactFormSection",
       ],
     },
-    // directory: {
-    //   title: "Directory",
-    //   components: ["Directory"],
-    // },
   },
   root: mainConfig.root,
-
 };
 
+const restaurantComponents: Config<RestaurantPageConfigProps>["components"] = {
+  ...mainConfig.components,
+  ExpandedHeader,
+};
+
+export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
+ components: restaurantComponents,
+ categories: {
+    ...mainConfig.categories,
+    pageSections: {
+      ...mainConfig.categories?.pageSections,
+      components: [
+        ...(mainConfig.categories?.pageSections?.components || []),
+        "ExpandedHeader",
+      ],
+    },
+  },
+  root: mainConfig.root,
+};
   
+
 export const componentRegistry: Record<string, Config<any>> = {
   main: FitnessPageConfig,
   FitnessProgramPage: FitnessPageConfig,
   directory: directoryConfig,
+  RestaurantPage: RestaurantPageConfig,
    // main: FitnessPageConfig,
   // locator: locatorConfig,
 };
