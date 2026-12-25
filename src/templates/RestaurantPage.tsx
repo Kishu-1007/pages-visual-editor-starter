@@ -44,7 +44,6 @@ export const config: TemplateConfig = {
       "id",
       "name",
       "slug",
-      "title",
     ],
     localization: {
       locales: ["en"],
