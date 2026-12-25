@@ -30,7 +30,7 @@ import {
 import { Render, resolveAllData } from "@puckeditor/core";
 import { SchemaWrapper } from "@yext/pages-components";
 import { getSchema } from "@yext/visual-editor";
-import { SiteHeaderComponent } from "../components/Restaurant/SiteHeader";
+import { RestaurantPageConfig } from "../ve.config";
 // import { SiteHeader } from "../components/SiteHeader";
 
 export const config: TemplateConfig = {
@@ -139,7 +139,7 @@ const RestaurantPage: Template<TemplateRenderProps> = ({document}) => {
         {/* <SiteHeaderComponent/> */}
 
         <Render
-          config={mainConfig}
+          config={RestaurantPageConfig}
           data={data}
           metadata={{ streamDocument: document }}
         />
