@@ -115,8 +115,8 @@ export const transformProps: TransformProps<TemplateProps> = async (
   return { ...props, document, translations };
 };
 
-const RestaurantPage: Template<TemplateRenderProps> = ({document}) => {
-  const site = document._site;
+const RestaurantPage: Template<TemplateRenderProps> = (props) => {
+  const { __meta, document } = props;
 
   let data: any = {
     root: { props: {} },
@@ -133,7 +133,7 @@ const RestaurantPage: Template<TemplateRenderProps> = ({document}) => {
   }
 
   return (
-    <VisualEditorProvider templateProps={document}>
+    <VisualEditorProvider templateProps={props}>
       <div className="restaurant-page">
         {/* <SiteHeaderComponent/> */}
 
