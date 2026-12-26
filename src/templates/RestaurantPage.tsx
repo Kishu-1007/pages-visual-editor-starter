@@ -120,7 +120,58 @@ const RestaurantPage: Template<TemplateRenderProps> = (props) => {
 
   let data: any = {
     root: { props: {} },
-    content: [],
+    content: [
+    // {
+    //   type: "RestaurantHeroSection",
+    //   props: {
+    //     id: "RestaurantHeroSection-1",
+    //     data: {
+    //       eyebrow: {
+    //         constantValueEnabled: true,
+    //         constantValue: "WELCOME TO OUR RESTAURANT",
+    //       },
+    //       heading: {
+    //         constantValueEnabled: true,
+    //         constantValue: "Discover the Taste of Excellence",
+    //       },
+    //       description: {
+    //         constantValueEnabled: true,
+    //         constantValue:
+    //           "Experience exceptional food, fresh ingredients and memorable moments.",
+    //       },
+    //       primaryCTA: {
+    //         constantValueEnabled: true,
+    //         constantValue: "Explore Menu",
+    //       },
+    //       primaryLink: {
+    //         constantValueEnabled: true,
+    //         constantValue: "#menu",
+    //       },
+    //       secondaryCTA: {
+    //         constantValueEnabled: true,
+    //         constantValue: "Book a Table",
+    //       },
+    //       secondaryLink: {
+    //         constantValueEnabled: true,
+    //         constantValue: "#reservation",
+    //       },
+    //       image: {
+    //         constantValueEnabled: true,
+    //         constantValue: {
+    //             url: "https://preview.themewagon.com/sarab/img/banner-img.jpg",
+    //             height: 900,
+    //             width: 900,
+    //             alternateText: "Restaurant dining experience",
+    //         },
+    //       },
+    //       imageAlt: {
+    //         constantValueEnabled: true,
+    //         constantValue: "Restaurant dining experience",
+    //       },
+    //     },
+    //   },
+    // },
+  ],
     zones: {},
   };
 

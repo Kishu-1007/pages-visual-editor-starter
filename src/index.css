@@ -641,28 +641,85 @@
 
 /*** RestaurantLandingPage
 
-/*** ==================================================================== RestaurantLandingPage Hero Section ====================================================================***/
+/*** ==================================================================== RestaurantPage ====================================================================***/
 
-/* @keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(30px); }
-  100% { opacity: 1; transform: translateY(0); }
+.restaurant-hero-float {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  animation: restaurantHeroFloat 4s ease-in-out infinite;
 }
 
-@keyframes slideInRight {
-  0% { opacity: 0; transform: translateX(50px); }
-  100% { opacity: 1; transform: translateX(0); }
+.restaurant-hero-float__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff0e5;
+  color: #e85d24;
+  font-size: 20px;
 }
 
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+.restaurant-hero-float--top {
+  top: 8%;
+  left: -5%;
+  animation-delay: 0s;
 }
 
-.animate-fadeUp { animation: fadeUp 0.8s ease-out both; }
-.animate-slideInRight { animation: slideInRight 1s ease-out both; }
-.animate-fadeDelay { animation: fadeUp 1.2s ease-out both; }
-.animate-fadeDelay2 { animation: fadeUp 1.4s ease-out both; }
-.animate-floatSlow { animation: floatSlow 6s ease-in-out infinite; } */
+.restaurant-hero-float--right {
+  top: 42%;
+  right: -7%;
+  animation-delay: 0.8s;
+}
+
+.restaurant-hero-float--bottom {
+  bottom: 5%;
+  left: -5%;
+  animation-delay: 1.6s;
+}
+
+@keyframes restaurantHeroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .restaurant-hero-float {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .restaurant-hero-float {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .restaurant-hero-float--top {
+    left: -2%;
+  }
+
+  .restaurant-hero-float--right {
+    right: -2%;
+  }
+
+  .restaurant-hero-float--bottom {
+    left: -2%;
+  }
+}
 
 
 
