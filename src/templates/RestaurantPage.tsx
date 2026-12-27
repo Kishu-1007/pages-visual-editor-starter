@@ -32,6 +32,7 @@ import { SchemaWrapper } from "@yext/pages-components";
 import { getSchema } from "@yext/visual-editor";
 import { RestaurantPageConfig } from "../ve.config";
 import { defaultCoreLocationInformationData } from "../components/Restaurant/RestaurantCoreLocationInformation";
+import { defaultRestaurantAboutData } from "../components/Restaurant/RestaurantAboutSection";
 // import { SiteHeader } from "../components/SiteHeader";
 
 export const config: TemplateConfig = {
@@ -179,6 +180,16 @@ const RestaurantPage: Template<TemplateRenderProps> = (props) => {
     data: defaultCoreLocationInformationData,
     analytics: {
       scope: "restaurantCoreLocationInformation",
+    },
+  },
+},
+{
+  type: "RestaurantAboutSection",
+  props: {
+    id: "RestaurantAboutSection-1",
+    data: defaultRestaurantAboutData,
+    analytics: {
+      scope: "restaurantAboutSection",
     },
   },
 },
