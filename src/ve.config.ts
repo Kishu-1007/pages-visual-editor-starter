@@ -15,6 +15,7 @@ import {
   RestaurantHeroSection,
   RestaurantHeroSectionProps,
 } from "./components/Restaurant/RestaurantHeroSection";
+import {RestaurantCoreLocationInformation, RestaurantCoreLocationInformationProps}  from "./components/Restaurant/RestaurantCoreLocationInformation";
 
 /**
  * Visual Editor runtime registry.
@@ -36,6 +37,7 @@ console.log("VE CONFIG LOADED");
 interface RestaurantPageConfigProps extends MainConfigProps {
   ExpandedHeader: ExpandedHeaderProps;
   RestaurantHeroSection: RestaurantHeroSectionProps;
+  RestaurantCoreLocationInformation: RestaurantCoreLocationInformationProps;
 }
 
  const components: Config<FitnessPageConfigProps>["components"] = {
@@ -75,6 +77,7 @@ const restaurantComponents: Config<RestaurantPageConfigProps>["components"] = {
   ...mainConfig.components,
   ExpandedHeader,
   RestaurantHeroSection,
+  RestaurantCoreLocationInformation,
 };
 
 export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
@@ -87,6 +90,7 @@ export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
         ...(mainConfig.categories?.pageSections?.components || []),
         "ExpandedHeader",
         "RestaurantHeroSection",
+        "RestaurantCoreLocationInformation",
       ],
     },
   },

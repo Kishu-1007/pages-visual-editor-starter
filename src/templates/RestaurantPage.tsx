@@ -31,6 +31,7 @@ import { Render, resolveAllData } from "@puckeditor/core";
 import { SchemaWrapper } from "@yext/pages-components";
 import { getSchema } from "@yext/visual-editor";
 import { RestaurantPageConfig } from "../ve.config";
+import { defaultCoreLocationInformationData } from "../components/Restaurant/RestaurantCoreLocationInformation";
 // import { SiteHeader } from "../components/SiteHeader";
 
 export const config: TemplateConfig = {
@@ -121,56 +122,66 @@ const RestaurantPage: Template<TemplateRenderProps> = (props) => {
   let data: any = {
     root: { props: {} },
     content: [
-    // {
-    //   type: "RestaurantHeroSection",
-    //   props: {
-    //     id: "RestaurantHeroSection-1",
-    //     data: {
-    //       eyebrow: {
-    //         constantValueEnabled: true,
-    //         constantValue: "WELCOME TO OUR RESTAURANT",
-    //       },
-    //       heading: {
-    //         constantValueEnabled: true,
-    //         constantValue: "Discover the Taste of Excellence",
-    //       },
-    //       description: {
-    //         constantValueEnabled: true,
-    //         constantValue:
-    //           "Experience exceptional food, fresh ingredients and memorable moments.",
-    //       },
-    //       primaryCTA: {
-    //         constantValueEnabled: true,
-    //         constantValue: "Explore Menu",
-    //       },
-    //       primaryLink: {
-    //         constantValueEnabled: true,
-    //         constantValue: "#menu",
-    //       },
-    //       secondaryCTA: {
-    //         constantValueEnabled: true,
-    //         constantValue: "Book a Table",
-    //       },
-    //       secondaryLink: {
-    //         constantValueEnabled: true,
-    //         constantValue: "#reservation",
-    //       },
-    //       image: {
-    //         constantValueEnabled: true,
-    //         constantValue: {
-    //             url: "https://preview.themewagon.com/sarab/img/banner-img.jpg",
-    //             height: 900,
-    //             width: 900,
-    //             alternateText: "Restaurant dining experience",
-    //         },
-    //       },
-    //       imageAlt: {
-    //         constantValueEnabled: true,
-    //         constantValue: "Restaurant dining experience",
-    //       },
-    //     },
-    //   },
-    // },
+    {
+      type: "RestaurantHeroSection",
+      props: {
+        id: "RestaurantHeroSection-1",
+        data: {
+          eyebrow: {
+            constantValueEnabled: true,
+            constantValue: "WELCOME TO OUR RESTAURANT",
+          },
+          heading: {
+            constantValueEnabled: true,
+            constantValue: "Discover the Taste of Excellence",
+          },
+          description: {
+            constantValueEnabled: true,
+            constantValue:
+              "Experience exceptional food, fresh ingredients and memorable moments.",
+          },
+          primaryCTA: {
+            constantValueEnabled: true,
+            constantValue: "Explore Menu",
+          },
+          primaryLink: {
+            constantValueEnabled: true,
+            constantValue: "#menu",
+          },
+          secondaryCTA: {
+            constantValueEnabled: true,
+            constantValue: "Book a Table",
+          },
+          secondaryLink: {
+            constantValueEnabled: true,
+            constantValue: "#reservation",
+          },
+          image: {
+            constantValueEnabled: true,
+            constantValue: {
+                url: "https://preview.themewagon.com/sarab/img/banner-img.jpg",
+                height: 900,
+                width: 900,
+                alternateText: "Restaurant dining experience",
+            },
+          },
+          imageAlt: {
+            constantValueEnabled: true,
+            constantValue: "Restaurant dining experience",
+          },
+        },
+      },
+    },
+    {
+  type: "RestaurantCoreLocationInformation",
+  props: {
+    id: "RestaurantCoreLocationInformation-1",
+    data: defaultCoreLocationInformationData,
+    analytics: {
+      scope: "restaurantCoreLocationInformation",
+    },
+  },
+},
   ],
     zones: {},
   };
