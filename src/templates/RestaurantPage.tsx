@@ -35,6 +35,8 @@ import { defaultCoreLocationInformationData } from "../components/Restaurant/Res
 import { defaultRestaurantAboutData } from "../components/Restaurant/RestaurantAboutSection";
 // import { SiteHeader } from "../components/SiteHeader";
 import { defaultRestaurantMenuData, defaultRestaurantMenuItems } from "../components/Restaurant/RestaurantMenuSection";
+import { defaultRestaurantSpecialOffersData } from "../components/Restaurant/RestaurantSpecialOffersSection";
+
 
 export const config: TemplateConfig = {
     name: "RestaurantPage",
@@ -202,6 +204,17 @@ const RestaurantPage: Template<TemplateRenderProps> = (props) => {
                     items: defaultRestaurantMenuItems,
                     analytics: {
                         scope: "restaurantMenuSection",
+                    },
+                },
+            },
+            {
+                type: "RestaurantSpecialOffersSection",
+                props: {
+                    id: "RestaurantSpecialOffersSection-1",
+                    data: defaultRestaurantSpecialOffersData,
+                    // items: defaultRestaurantSpecialOffers,
+                    analytics: {
+                        scope: "restaurantSpecialOffersSection",
                     },
                 },
             },

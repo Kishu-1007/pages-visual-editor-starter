@@ -11,13 +11,11 @@ import { FitnessServicesSection, FitnessServicesSectionProps } from "./component
 import { FitnessTestimonialsSection, FitnessTestimonialsSectionProps } from "./components/FitnessTestimonialsSection";
 import { FitnessContactMapSection, FitnessContactMapSectionProps } from "./components/FitnessContactMapSection";
 import { FitnessContactFormSection, FitnessContactFormSectionProps } from "./components/FitnessContactFormSection";
-import {
-  RestaurantHeroSection,
-  RestaurantHeroSectionProps,
-} from "./components/Restaurant/RestaurantHeroSection";
+import { RestaurantHeroSection, RestaurantHeroSectionProps } from "./components/Restaurant/RestaurantHeroSection";
 import {RestaurantCoreLocationInformation, RestaurantCoreLocationInformationProps}  from "./components/Restaurant/RestaurantCoreLocationInformation";
 import { RestaurantAboutSection, RestaurantAboutSectionProps } from "./components/Restaurant/RestaurantAboutSection";
 import { RestaurantMenuSection, RestaurantMenuSectionProps } from "./components/Restaurant/RestaurantMenuSection";
+import { RestaurantSpecialOffersSection, RestaurantSpecialOffersSectionProps } from "./components/Restaurant/RestaurantSpecialOffersSection";
 
 /**
  * Visual Editor runtime registry.
@@ -42,6 +40,7 @@ interface RestaurantPageConfigProps extends MainConfigProps {
   RestaurantCoreLocationInformation: RestaurantCoreLocationInformationProps;
   RestaurantAboutSection: RestaurantAboutSectionProps;
   RestaurantMenuSection: RestaurantMenuSectionProps;
+  RestaurantSpecialOffersSection: RestaurantSpecialOffersSectionProps;
 }
 
  const components: Config<FitnessPageConfigProps>["components"] = {
@@ -84,6 +83,7 @@ const restaurantComponents: Config<RestaurantPageConfigProps>["components"] = {
   RestaurantCoreLocationInformation,
   RestaurantAboutSection,
   RestaurantMenuSection,
+  RestaurantSpecialOffersSection,
 };
 
 export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
@@ -99,6 +99,7 @@ export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
         "RestaurantCoreLocationInformation",
         "RestaurantAboutSection",
         "RestaurantMenuSection",
+        "RestaurantSpecialOffersSection",
       ],
     },
   },
