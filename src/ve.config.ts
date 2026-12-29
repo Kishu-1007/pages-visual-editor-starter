@@ -16,6 +16,9 @@ import {RestaurantCoreLocationInformation, RestaurantCoreLocationInformationProp
 import { RestaurantAboutSection, RestaurantAboutSectionProps } from "./components/Restaurant/RestaurantAboutSection";
 import { RestaurantMenuSection, RestaurantMenuSectionProps } from "./components/Restaurant/RestaurantMenuSection";
 import { RestaurantSpecialOffersSection, RestaurantSpecialOffersSectionProps } from "./components/Restaurant/RestaurantSpecialOffersSection";
+import { RestaurantFAQSection, RestaurantFAQSectionProps, defaultRestaurantFAQCardData, RestaurantFAQCard } from "./components/Restaurant/RestaurantFAQSection";
+
+
 
 /**
  * Visual Editor runtime registry.
@@ -41,6 +44,7 @@ interface RestaurantPageConfigProps extends MainConfigProps {
   RestaurantAboutSection: RestaurantAboutSectionProps;
   RestaurantMenuSection: RestaurantMenuSectionProps;
   RestaurantSpecialOffersSection: RestaurantSpecialOffersSectionProps;
+  RestaurantFAQSection: RestaurantFAQSectionProps;
 }
 
  const components: Config<FitnessPageConfigProps>["components"] = {
@@ -84,6 +88,7 @@ const restaurantComponents: Config<RestaurantPageConfigProps>["components"] = {
   RestaurantAboutSection,
   RestaurantMenuSection,
   RestaurantSpecialOffersSection,
+  RestaurantFAQSection,
 };
 
 export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
@@ -100,6 +105,8 @@ export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
         "RestaurantAboutSection",
         "RestaurantMenuSection",
         "RestaurantSpecialOffersSection",
+        "RestaurantFAQSection",
+        
       ],
     },
   },
