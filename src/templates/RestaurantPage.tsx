@@ -25,6 +25,8 @@ import {
     migrationRegistry,
     defaultThemeConfig,
     injectTranslations,
+    StaticMapSection,
+    NearbyLocationsSection,
 } from "@yext/visual-editor";
 
 import { Render, resolveAllData } from "@puckeditor/core";
@@ -49,6 +51,7 @@ export const config: TemplateConfig = {
             "id",
             "name",
             "slug",
+            "yextDisplayCoordinate",
         ],
         localization: {
             locales: ["en"],
@@ -225,6 +228,20 @@ const RestaurantPage: Template<TemplateRenderProps> = (props) => {
                     ...defaultRestaurantFAQSectionProps,
                 },
             },
+            {
+    type: "StaticMapSection",
+    props: {
+        ...StaticMapSection.defaultProps,
+        id: "StaticMapSection-1",
+    },
+},
+{
+    type: "NearbyLocationsSection",
+    props: {
+        ...NearbyLocationsSection.defaultProps,
+        id: "NearbyLocationsSection-1",
+    },
+},
         ],
         zones: {},
     };
