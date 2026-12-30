@@ -16,7 +16,7 @@ import {RestaurantCoreLocationInformation, RestaurantCoreLocationInformationProp
 import { RestaurantAboutSection, RestaurantAboutSectionProps } from "./components/Restaurant/RestaurantAboutSection";
 import { RestaurantMenuSection, RestaurantMenuSectionProps } from "./components/Restaurant/RestaurantMenuSection";
 import { RestaurantSpecialOffersSection, RestaurantSpecialOffersSectionProps } from "./components/Restaurant/RestaurantSpecialOffersSection";
-import { RestaurantFAQSection, RestaurantFAQSectionProps, defaultRestaurantFAQCardData, RestaurantFAQCard } from "./components/Restaurant/RestaurantFAQSection";
+import { RestaurantFAQSection, RestaurantFAQSectionProps, RestaurantFAQCardProps, RestaurantFAQCard } from "./components/Restaurant/RestaurantFAQSection";
 
 
 
@@ -45,6 +45,8 @@ interface RestaurantPageConfigProps extends MainConfigProps {
   RestaurantMenuSection: RestaurantMenuSectionProps;
   RestaurantSpecialOffersSection: RestaurantSpecialOffersSectionProps;
   RestaurantFAQSection: RestaurantFAQSectionProps;
+  RestaurantFAQCard: RestaurantFAQCardProps;
+
 }
 
  const components: Config<FitnessPageConfigProps>["components"] = {
@@ -89,6 +91,7 @@ const restaurantComponents: Config<RestaurantPageConfigProps>["components"] = {
   RestaurantMenuSection,
   RestaurantSpecialOffersSection,
   RestaurantFAQSection,
+  RestaurantFAQCard
 };
 
 export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {

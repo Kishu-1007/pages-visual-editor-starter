@@ -34,7 +34,7 @@ type RestaurantFAQMapping = {
   answer: TranslatableRichText;
 };
 
-type RestaurantFAQCardProps = DefaultComponentProps & {
+export type RestaurantFAQCardProps = DefaultComponentProps & {
   data: {
     question: YextEntityField<TranslatableString | TranslatableRichText>;
     answer: YextEntityField<TranslatableRichText>;
