@@ -109,6 +109,8 @@ export const RestaurantPageConfig: Config<RestaurantPageConfigProps> = {
         "RestaurantMenuSection",
         "RestaurantSpecialOffersSection",
         "RestaurantFAQSection",
+        "StaticMapSection",
+        "NearbyLocationsSection",
         
       ],
     },
